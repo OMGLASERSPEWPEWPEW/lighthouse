@@ -1,0 +1,41 @@
+import express from 'express'
+import { createServer } from 'http'
+import { WebSocketServer, WebSocket } from 'ws'
+
+const app = express()
+app.use(express.json())
+
+const server = createServer(app)
+const wss = new WebSocketServer({ server, path: '/ws' })
+
+const clients = new Set<WebSocket>()
+
+wss.on('connection', (ws) => {
+  clients.add(ws)
+  console.log(`[lighthouse] client connected (${clients.size} total)`)
+  ws.on('close', () => {
+    clients.delete(ws)
+    console.log(`[lighthouse] client disconnected (${clients.size} total)`)
+  })
+})
+
+app.post('/api/events', (req, res) => {
+  const event = req.body
+  console.log(`[lighthouse] event: ${event.hook_event_name} ${event.tool_name || ''}`)
+  for (const client of clients) {
+    if (client.readyState === WebSocket.OPEN) {
+      client.send(JSON.stringify({ type: 'hook-event', data: event }))
+    }
+  }
+  res.json({ ok: true })
+})
+
+app.get('/api/health', (_req, res) => {
+  res.json({ status: 'ok', clients: clients.size })
+})
+
+const PORT = 3032
+server.listen(PORT, '0.0.0.0', () => {
+  console.log(`[lighthouse] server running on http://0.0.0.0:${PORT}`)
+  console.log(`[lighthouse] WebSocket on ws://0.0.0.0:${PORT}/ws`)
+})
