@@ -1,6 +1,8 @@
 import { useEventStream } from './hooks/useEventStream'
 import { EventFeed } from './components/widgets/EventFeed'
 import { StatusBar } from './components/layout/StatusBar'
+import { GraphCanvas } from './components/graph/GraphCanvas'
+import { useGraphStore } from './stores/graphStore'
 
 const STATUS_DOT_COLORS = {
   connected: '#22c55e',
@@ -11,6 +13,7 @@ const STATUS_DOT_COLORS = {
 
 export default function App() {
   const { status } = useEventStream()
+  const graphTitle = useGraphStore((s) => s.graph?.title)
 
   return (
     <div style={{
@@ -32,6 +35,11 @@ export default function App() {
           <span style={{ fontSize: 18 }}>🔦</span>
           <span style={{ fontSize: 14, fontWeight: 600 }}>Lighthouse</span>
           <span style={{ fontSize: 9, color: '#666', marginLeft: 4 }}>v{__APP_VERSION__}</span>
+          {graphTitle && (
+            <span style={{ fontSize: 10, color: '#555', marginLeft: 8 }}>
+              — {graphTitle}
+            </span>
+          )}
         </div>
         <div
           style={{
@@ -44,8 +52,13 @@ export default function App() {
           title={status}
         />
       </header>
-      <main style={{ flex: 1, overflow: 'hidden' }}>
-        <EventFeed />
+      <main style={{ flex: 1, display: 'flex', overflow: 'hidden' }}>
+        <div style={{ flex: 1, position: 'relative' }}>
+          <GraphCanvas />
+        </div>
+        <div style={{ width: 360, borderLeft: '1px solid #1e1e2e', overflow: 'hidden' }}>
+          <EventFeed />
+        </div>
       </main>
       <StatusBar status={status} />
     </div>
