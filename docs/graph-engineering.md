@@ -412,23 +412,23 @@ node-detail-panel + loop-panel → e2e-test
 
 ### Phase 2: Parser + Frontend Shell (parallel)
 **Track A (parser):**
-- [ ] graph-parser
+- [x] graph-parser
 
 **Track B (frontend):**
-- [ ] app-shell → graph-canvas
+- [x] app-shell → [x] graph-canvas
 
 ### Phase 3: Graph Rendering (parallel)
 **Track A (nodes):**
-- [ ] node-card
+- [x] node-card
 
 **Track B (edges):**
 - [ ] edge-rendering
 
 **Track C (WebSocket client):**
-- [x] ws-client → ~~store-graph~~ → [x] store-events → [x] store-ui
+- [x] ws-client → [x] store-graph → [x] store-events → [x] store-ui
 
 ### Phase 4: Layout + Status
-- [ ] layout-engine
+- [x] layout-engine
 - [ ] correlator
 - [ ] status-engine
 

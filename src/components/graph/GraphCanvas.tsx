@@ -14,7 +14,7 @@ import { NodeCard } from './NodeCard'
 
 const nodeTypes = { nodeCard: NodeCard }
 
-export function GraphCanvas() {
+export function GraphCanvas({ onNodeClick }: { onNodeClick?: (nodeId: string) => void }) {
   const graph = useGraphStore((s) => s.graph)
   const loading = useGraphStore((s) => s.loading)
   const error = useGraphStore((s) => s.error)
@@ -67,6 +67,7 @@ export function GraphCanvas() {
       edges={edges}
       onNodesChange={onNodesChange}
       onEdgesChange={onEdgesChange}
+      onNodeClick={(_event, node) => onNodeClick?.(node.id)}
       onInit={onInit}
       nodeTypes={nodeTypes}
       fitView

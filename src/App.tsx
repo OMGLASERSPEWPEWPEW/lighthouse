@@ -1,7 +1,9 @@
+import { useState } from 'react'
 import { useEventStream } from './hooks/useEventStream'
 import { EventFeed } from './components/widgets/EventFeed'
 import { StatusBar } from './components/layout/StatusBar'
 import { GraphCanvas } from './components/graph/GraphCanvas'
+import { NodeDetailPanel } from './components/panels/NodeDetailPanel'
 import { useGraphStore } from './stores/graphStore'
 
 const STATUS_DOT_COLORS = {
@@ -14,6 +16,7 @@ const STATUS_DOT_COLORS = {
 export default function App() {
   const { status } = useEventStream()
   const graphTitle = useGraphStore((s) => s.graph?.title)
+  const [selectedNode, setSelectedNode] = useState<string | null>(null)
 
   return (
     <div style={{
@@ -52,11 +55,14 @@ export default function App() {
           title={status}
         />
       </header>
-      <main style={{ flex: 1, display: 'flex', overflow: 'hidden' }}>
+      <main style={{ flex: 1, display: 'flex', overflow: 'hidden', position: 'relative' }}>
         <div style={{ flex: 1, position: 'relative' }}>
-          <GraphCanvas />
+          <GraphCanvas onNodeClick={setSelectedNode} />
         </div>
-        <div style={{ width: 360, borderLeft: '1px solid #1e1e2e', overflow: 'hidden' }}>
+        {selectedNode && (
+          <NodeDetailPanel nodeId={selectedNode} onClose={() => setSelectedNode(null)} />
+        )}
+        <div style={{ width: 360, borderLeft: '1px solid #1e1e2e', overflow: 'hidden', flexShrink: 0 }}>
           <EventFeed />
         </div>
       </main>
