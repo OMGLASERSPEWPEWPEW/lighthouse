@@ -1,4 +1,17 @@
+import { useEventStream } from './hooks/useEventStream'
+import { EventFeed } from './components/widgets/EventFeed'
+import { StatusBar } from './components/layout/StatusBar'
+
+const STATUS_DOT_COLORS = {
+  connected: '#22c55e',
+  connecting: '#f59e0b',
+  reconnecting: '#f59e0b',
+  disconnected: '#ef4444',
+} as const
+
 export default function App() {
+  const { status } = useEventStream()
+
   return (
     <div style={{
       display: 'flex',
@@ -20,11 +33,21 @@ export default function App() {
           <span style={{ fontSize: 14, fontWeight: 600 }}>Lighthouse</span>
           <span style={{ fontSize: 9, color: '#666', marginLeft: 4 }}>v{__APP_VERSION__}</span>
         </div>
-        <div style={{ width: 8, height: 8, borderRadius: '50%', backgroundColor: '#ef4444' }} title="Disconnected" />
+        <div
+          style={{
+            width: 8,
+            height: 8,
+            borderRadius: '50%',
+            backgroundColor: STATUS_DOT_COLORS[status],
+            transition: 'background-color 0.3s',
+          }}
+          title={status}
+        />
       </header>
-      <main style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#444' }}>
-        <p>Graph canvas will render here</p>
+      <main style={{ flex: 1, overflow: 'hidden' }}>
+        <EventFeed />
       </main>
+      <StatusBar status={status} />
     </div>
   )
 }

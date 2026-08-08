@@ -19,6 +19,12 @@ wss.on('connection', (ws) => {
   })
 })
 
+app.get('/', (_req, res) => {
+  res.json({ name: 'lighthouse', version: '0.1.0', dashboard: 'http://localhost:5205', ws: 'ws://localhost:3032/ws' })
+})
+
+app.get('/favicon.ico', (_req, res) => res.status(204).end())
+
 app.post('/api/events', (req, res) => {
   const event = req.body
   console.log(`[lighthouse] event: ${event.hook_event_name} ${event.tool_name || ''}`)

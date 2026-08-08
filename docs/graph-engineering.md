@@ -425,7 +425,7 @@ node-detail-panel + loop-panel → e2e-test
 - [ ] edge-rendering
 
 **Track C (WebSocket client):**
-- [ ] ws-client → store-graph → store-events → store-ui
+- [x] ws-client → ~~store-graph~~ → [x] store-events → [x] store-ui
 
 ### Phase 4: Layout + Status
 - [ ] layout-engine
@@ -434,7 +434,7 @@ node-detail-panel + loop-panel → e2e-test
 
 ### Phase 5: UI Panels + Sidebar (parallel)
 **Track A (sidebar):**
-- [ ] sidebar → phase-progress → event-feed
+- [ ] sidebar → phase-progress → [x] event-feed (MVP: embedded in main area)
 
 **Track B (panels):**
 - [ ] node-detail-panel → loop-panel → session-panel → shared-state-panel
